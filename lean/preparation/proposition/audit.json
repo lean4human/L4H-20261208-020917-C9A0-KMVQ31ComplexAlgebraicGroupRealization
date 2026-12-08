@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d = 0 is allowed. The product may be zero, degenerate, non-perfect or non-simple.",
+      "clause": "universal-realization",
+      "conclusion": "The target is the universal affirmative proposition underlying the two geometric interrogatives.",
+      "definitions": "The vector space Fin d → ℂ represents all finite-dimensional complex vector spaces via a basis.",
+      "dependencies": "Lean Fin, linear maps and Mathlib module theory.",
+      "hypotheses": "The base is ℂ and the dimension is finite and unrestricted.",
+      "nonvacuity": "The trivial group and GL_d are included among the source examples.",
+      "quantifiers": "For every G there exist d and μ, with a realization for that same product.",
+      "scope_and_credit": "Question 31, second and third interrogatives, with the stated restriction to ℂ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nilpotent coefficients are allowed when evaluating equations.",
+      "clause": "closed-matrix-group",
+      "conclusion": "The equations describe the represented closed subgroup of GL_r.",
+      "definitions": "GL coordinates are matrix entries and the inverse of the determinant. The subgroup law is imposed on R-points and matrix base change is functorial.",
+      "dependencies": "Mathlib general linear group, determinant, units and multivariate polynomial evaluation.",
+      "hypotheses": "Finite matrix degree. The polynomial ring is in finitely many variables.",
+      "nonvacuity": "The determinant-one equation defines SL₃ over all coefficient algebras.",
+      "quantifiers": "For each matrix over each commutative unital coefficient algebra, subgroup membership is equivalent to the equations.",
+      "scope_and_credit": "Question 31's linear algebraic group G with the ordinary closed matrix group presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis at d = 0 and natural bases for zero multiplication are allowed.",
+      "clause": "evolution-product",
+      "conclusion": "This is the definition of an evolution algebra on the given finite-dimensional vector space.",
+      "definitions": "A curried linear map encodes bilinearity. Module.Basis supplies a natural basis by the distinct-vector condition.",
+      "dependencies": "Mathlib Module.Basis and LinearMap.",
+      "hypotheses": "The algebra may be nonunital and nonassociative.",
+      "nonvacuity": "Zero multiplication and the orthogonal example of Proposition 14 satisfy the evolution condition.",
+      "quantifiers": "Multiplication is commutative on all pairs. Some basis has zero products for all distinct basis vectors.",
+      "scope_and_credit": "The definition follows the survey’s §1.1 on printed p. 3, with the full class of finite-dimensional evolution algebras allowed in Q31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At R = ℂ it recovers the ordinary complex automorphisms. At dual numbers it includes automorphisms infinitesimally near the identity.",
+      "clause": "full-automorphisms",
+      "conclusion": "The subgroup is the full multiplication-preserving automorphism group.",
+      "definitions": "The ambient group is the group of linear self-equivalences. LinearMap.BilinMap.baseChange supplies the scalar-extended μ in the realization.",
+      "dependencies": "Mathlib linear equivalences, tensor products and bilinear base change.",
+      "hypotheses": "R is a commutative unital ℂ-algebra, including algebras with nilpotents.",
+      "nonvacuity": "The identity belongs for each R and multiplication is respected under composition and inverse.",
+      "quantifiers": "Every invertible R-linear map is a member precisely when it preserves μ on all pairs.",
+      "scope_and_credit": "Survey §1.1 notation and Question 31's full automorphism group scheme.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first interrogative concerns an abstract isomorphism at R = ℂ. Its status is separate.",
+      "clause": "natural-isomorphism",
+      "conclusion": "A group-valued natural isomorphism. Representability and characteristic-zero smoothness identify the two geometric formulations.",
+      "definitions": "The displayed equation is the naturality square on the images of R ⊗ A. Those images span S ⊗ A over S, so the equation determines the base-changed S-linear automorphism.",
+      "dependencies": "Mathlib algebra homomorphisms, multiplicative equivalences and TensorProduct.map.",
+      "hypotheses": "All coefficient algebras carry their given ℂ-algebra structures, including dual and iterated dual numbers.",
+      "nonvacuity": "For the zero product the identity of the general linear functor with the automorphism functor gives a geometric example.",
+      "quantifiers": "The multiplicative equivalence is indexed by every R. The displayed compatibility holds for every R, S, f, g and x.",
+      "scope_and_credit": "Question 31's two geometric interrogatives. The tangent proof uses dual and iterated dual numbers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b413b91742441123550ca02ca6cfc3766474cd3e134764eb95192720afee12f7",
+  "repository": "lean4human/L4H-20261208-020917-C9A0-KMVQ31ComplexAlgebraicGroupRealization",
+  "reviewer_operation": "site-review-6qwicuEu_QnyWeFtwtLp98hMotshCDN6nawwSOaKXzs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Checked the fixed arXiv v1 PDF at pp. 3, 13–14 and 24 and the Q31 HTML anchor, the manuscript and actual Target.lean at 5129e941f46f776d2e50216f8f0722d74d67888a, the registered bilingual content, and the fixed upstream dossier, Blueprint and Lean. Q31 credits C. Costoya and A. Viruel and gives partial examples. The source registration accurately records the question as open in the survey. The later SL₃ refutation recovers the tangent Lie algebra using dual and iterated dual numbers. A semisimple derivation algebra has orthogonal factors of dimensions 3 or 6 when the total dimension is at most 8, which excludes sl₃ of dimension 8. The proof applies to arbitrary finite-dimensional evolution products. The adapter compiled against matching caches and has only propext, Classical.choice and Quot.sound among its axiom dependencies.",
+  "source_digest": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162",
+  "target_id": "proposition"
+}

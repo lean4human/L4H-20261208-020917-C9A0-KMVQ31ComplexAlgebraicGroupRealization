@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is every linear algebraic group G over ℂ realized by a finite-dimensional evolution ℂ-algebra A",
+      "id": "universal-realization",
+      "lean_fragment": "∀ (G : KMVQ31LinearAlgebraicGroup ℂ),\n    ∃ (d : ℕ) (μ : (Fin d → ℂ) →ₗ[ℂ] (Fin d → ℂ) →ₗ[ℂ] (Fin d → ℂ)),\n      kmvq31IsEvolutionAlgebra μ ∧ Nonempty (KMVQ31Realizes G μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear algebraic group is presented as a polynomially closed subgroup of GL_r for some finite r.",
+      "id": "closed-matrix-group",
+      "lean_fragment": "g ∈ points R ↔ ∀ p ∈ equations,\n      MvPolynomial.eval₂ (algebraMap k R) (kmvq31GLCoordinates g) p = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution algebra is a finite-dimensional complex vector space with a commutative bilinear multiplication and a natural basis (e_i) satisfying e_i e_j=0 for i≠j.",
+      "id": "evolution-product",
+      "lean_fragment": "(∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Aut_R consists of all invertible R-linear maps preserving scalar-extended multiplication.",
+      "id": "full-automorphisms",
+      "lean_fragment": "carrier := {g | ∀ x y, g (μ x y) = μ (g x) (g y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every commutative unital ℂ-algebra R require an isomorphism of groups G(R) ≅ Aut_R(R ⊗_ℂ A), natural in R with respect to every ℂ-algebra homomorphism.",
+      "id": "natural-isomorphism",
+      "lean_fragment": "(TensorProduct.map f.toLinearMap LinearMap.id) ((equiv R g).val x) =\n      (equiv S ⟨Matrix.GeneralLinearGroup.map f.toRingHom g.val,\n        G.mapMem R S f g.val g.property⟩).val ((TensorProduct.map f.toLinearMap LinearMap.id) x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5129e941f46f776d2e50216f8f0722d74d67888a",
+  "reading": {
+    "en": {
+      "contribution": "States the universal realization question in its two equivalent geometric forms over ℂ. Naturality covers all coefficient algebras, including dual numbers.",
+      "credit": "C. Costoya and A. Viruel proposed Question 31, recorded by Ivan Kaygorodov, Cándido Martín González and Antonio Viruel in arXiv:2610.22248v1. The survey credits finite-group realizations to [43, 109], gives orthogonal examples in Proposition 14 and Remark 15, and identifies GL_n via the zero product. Gordeev–Popov [63] treats the setting without the evolution condition. The fixed trureturing formal refutation comes from PR #25666, with SL₃ as witness. The Library record attributes related zero-annihilator consequences to Haobo Ma and Wenlin Zhang.",
+      "motivation": "Determine which complex linear algebraic groups occur as full geometric symmetries of finite-dimensional evolution algebras, including products with nonzero annihilator.",
+      "statement": "Is every linear algebraic group G over ℂ realized by a finite-dimensional evolution ℂ-algebra A such that the full automorphism group scheme of A is isomorphic to G? Equivalently over ℂ, can the full automorphism algebraic group of A be isomorphic to G for every such G? In the functor-of-points formulation, for every commutative unital ℂ-algebra R require an isomorphism of groups G(R) ≅ Aut_R(R ⊗_ℂ A), natural in R with respect to every ℂ-algebra homomorphism.",
+      "title": "Kaygorodov–Martín González–Viruel Question 31: algebraic-group and group-scheme realization over ℂ"
+    },
+    "zh": {
+      "contribution": "固定第31问后两种在复数域上等价的几何表述，并要求在所有系数代数上自然，涵盖双数代数。",
+      "credit": "C. Costoya 与 A. Viruel 提出第31问，Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 arXiv:2610.22248v1 中记载。综述以文献 [43, 109] 归功有限群实现，以命题14和注15给出正交群例子，以零乘法实现 GL_n。Gordeev–Popov [63] 处理去掉演化条件的情形。固定版本的 trureturing 形式化否证来自 PR #25666，反例为 SL₃。上游文献记录将相关的零湮灭子结论归功于 Haobo Ma 与 Wenlin Zhang。",
+      "motivation": "判定哪些复线性代数群能成为有限维演化代数的全自同构群概形，涵盖湮灭子非零的代数。",
+      "statement": "是否对复数域 ℂ 上每个线性代数群 G，都存在有限维演化 ℂ-代数 A，使 A 的全自同构群概形与 G 同构？在 ℂ 上等价地问，A 的全自同构代数群能否与任意这样的 G 同构？用点函子表述，对每个含单位元的交换 ℂ-代数 R，要求群同构 G(R) ≅ Aut_R(R ⊗_ℂ A)，且对于每个 ℂ-代数同态关于 R 自然。",
+      "title": "Kaygorodov–Martín González–Viruel 第31问：复数域上代数群与群概形的实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020917-C9A0-KMVQ31ComplexAlgebraicGroupRealization",
+  "review_scope": {
+    "boundary_cases": "Dimension zero and degenerate products are admitted. Dual and iterated dual numbers are coefficient objects. The formal refutation concerns the geometric realization of SL₃ over ℂ. Q31(a), other base fields and other SL_n are beyond its scope.",
+    "correspondence": {
+      "conclusion": "The frozen proposition is the affirmative universal existence assertion. The later fixed Lean result refutes that proposition with G = SL₃.",
+      "correspondence": "All mathematical conditions in the frozen English and Chinese readings agree with the registered Lean proposition. Closed subgroup schemes of GL_r are of finite type. Smoothness over ℂ and the representable functor-of-points correspondence justify the equivalence of geometric readings.",
+      "definitions": "Finite-dimensional evolution product, natural basis, polynomial-closed matrix group, full multiplication-preserving automorphisms after scalar extension and natural equivalence of the full group functors.",
+      "hypotheses": "Base ℂ. Every linear algebraic group and all finite-dimensional commutative bilinear evolution products. Coefficient algebras are commutative unital, with every ℂ-algebra map in the naturality condition.",
+      "reviewer": "site-review-6qwicuEu_QnyWeFtwtLp98hMotshCDN6nawwSOaKXzs",
+      "scope": "Q31(b) and Q31(c) over ℂ. Q31(a) only asks for an abstract isomorphism on complex points. Conjecture 5 classifies semisimple derivations and supplies a proof ingredient.",
+      "source_statement": "arXiv:2610.22248v1 §2.2.5, printed and PDF p. 24, Question 31's second and third interrogatives, restricted to ℂ. The paper defines the affine automorphism group scheme in §1.1."
+    },
+    "dependencies": "Mathlib v4.35.0 environment, GeneralLinearGroup, MvPolynomial, tensor products and linear maps. The independent target uses extracted definitions. The separate adapter invokes AlgebraicGroupRealizationRefutation.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "Complex linear algebraic groups, finite-dimensional complex evolution algebras, all commutative unital complex coefficient algebras, and all maps of such algebras.",
+    "nonvacuity": "Finite groups, GL_n and orthogonal groups supply source examples. Determinant one supplies an actual closed matrix group as counterexample to the universal claim.",
+    "preparer": "site-publication-5129e941f46f776d2e50216f8f0722d74d67888a",
+    "reviewer": "site-review-6qwicuEu_QnyWeFtwtLp98hMotshCDN6nawwSOaKXzs",
+    "source_sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162",
+    "target_digest": "cb526c2e2e5fde6631738eac49b56732a2777374febadd8e21f30faa2ac4044e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Costoya",
+      "Antonio Viruel"
+    ],
+    "locator": "§2.2.5, Question 31 (Realisation of algebraic groups), printed p. 24 / PDF p. 24; §1.1 (p. 3) for definitions and the automorphism group scheme. Second and third interrogatives, restricted to ℂ",
+    "path": "README.md",
+    "prior_credit": "The survey explicitly credits C. Costoya and A. Viruel with proposing Question 31. It cites Costoya–Ligouras–Tocino–Viruel [43] and Sriwongsa–Zou [109] for finite groups, Gordeev–Popov [63] for the problem with the evolution condition removed, Proposition 14 (dimension n+1) and Remark 15 for orthogonal groups, and the n-dimensional zero algebra for GL_n. The fixed trureturing dossier and Blueprint record a refutation of the two geometric interrogatives over ℂ, with G = SL₃, using the tangent Lie algebra and semisimple derivation classification. The fixed Library record also attributes related zero-annihilator radical-quotient and simple-ideal consequences to Haobo Ma and Wenlin Zhang, A negative answer to Question 31: special linear obstructions for evolution algebras, released v2 (3 November 2026), Corollary 8. The full note and its exact extent of settlement were not independently checked. Priority beyond the documented sources remains unverified.",
+    "revision": "5129e941f46f776d2e50216f8f0722d74d67888a",
+    "sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162"
+  },
+  "source_digest": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162",
+  "sources": {
+    "README.md": {
+      "sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs\nimport Mathlib.LinearAlgebra.Matrix.DualNumber\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.LinearAlgebra.BilinearForm.TensorProduct\n\n/- Definitions adapted from trureturing,\n   D5/S3/QuadraticForms/EvolutionAlgebras/EvolutionAutomorphismTangentBridge.lean\n   and DerivationAnnihilatorObstruction.lean at\n   5946c2135a8058501e3e5253290a7f766ae1443c (Apache-2.0).\n   Renamed and extracted as independent target definitions. -/\n\nopen TensorProduct\n\n/-- A bilinear multiplication is an evolution product if it is commutative and admits\na natural basis whose distinct vectors multiply to zero. -/\ndef kmvq31IsEvolutionAlgebra {k V : Type} [Field k] [AddCommGroup V] [Module k V]\n    (μ : V →ₗ[k] V →ₗ[k] V) : Prop :=\n  (∀ x y, μ x y = μ y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι k V), ∀ i j, i ≠ j → μ (b i) (b j) = 0\n\n/-- The full automorphism group of a bilinear multiplication; no unit or associativity is imposed. -/\ndef kmvq31Automorphisms {R V : Type} [CommRing R] [AddCommGroup V] [Module R V]\n    (μ : V →ₗ[R] V →ₗ[R] V) : Subgroup (V ≃ₗ[R] V) where\n  carrier := {g | ∀ x y, g (μ x y) = μ (g x) (g y)}\n  one_mem' := by intro x y; rfl\n  mul_mem' := by\n    intro g h hg hh x y\n    change g (h (μ x y)) = μ (g (h x)) (g (h y))\n    rw [hh, hg]\n  inv_mem' := by\n    intro g hg x y\n    apply g.injective\n    simpa using (hg (g.symm x) (g.symm y)).symm\n\n/-- Affine coordinates on GL_d: matrix entries and the inverse determinant. -/\ndef kmvq31GLCoordinates {d : ℕ} {R : Type} [CommRing R]\n    (g : Matrix.GeneralLinearGroup (Fin d) R) : (Fin d × Fin d) ⊕ Unit → R\n  | Sum.inl ij => (g : Matrix (Fin d) (Fin d) R) ij.1 ij.2\n  | Sum.inr _ => ((Matrix.GeneralLinearGroup.det g)⁻¹ : Rˣ)\n\n/-- A closed matrix group, specified directly on commutative coefficient algebras.\nThe equations define a closed subgroup of GL_d. Over characteristic zero this is a linear\nalgebraic group as well as an affine group scheme. No general group-scheme API is assumed. -/\nstructure KMVQ31LinearAlgebraicGroup (k : Type) [Field k] where\n  degree : ℕ\n  equations : Set (MvPolynomial ((Fin degree × Fin degree) ⊕ Unit) k)\n  points : (R : Type) → [CommRing R] → [Algebra k R] →\n    Subgroup (Matrix.GeneralLinearGroup (Fin degree) R)\n  zero_locus : ∀ (R : Type) [CommRing R] [Algebra k R]\n    (g : Matrix.GeneralLinearGroup (Fin degree) R),\n    g ∈ points R ↔ ∀ p ∈ equations,\n      MvPolynomial.eval₂ (algebraMap k R) (kmvq31GLCoordinates g) p = 0\n  mapMem : ∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]\n    (f : R →ₐ[k] S) (g : Matrix.GeneralLinearGroup (Fin degree) R),\n    g ∈ points R → Matrix.GeneralLinearGroup.map f.toRingHom g ∈ points S\n\n/-- Isomorphism of the full group-valued functors, including naturality for every k-algebra map.\nThe image automorphisms commute with scalar extension, not merely with field-valued points. -/\nstructure KMVQ31Realizes {k V : Type} [Field k] [AddCommGroup V] [Module k V]\n    (G : KMVQ31LinearAlgebraicGroup k) (μ : V →ₗ[k] V →ₗ[k] V) where\n  equiv : (R : Type) → [CommRing R] → [Algebra k R] → G.points R ≃* (kmvq31Automorphisms (LinearMap.BilinMap.baseChange R μ))\n  naturality : ∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]\n    (f : R →ₐ[k] S) (g : G.points R) (x : R ⊗[k] V),\n    (TensorProduct.map f.toLinearMap LinearMap.id) ((equiv R g).val x) =\n      (equiv S ⟨Matrix.GeneralLinearGroup.map f.toRingHom g.val,\n        G.mapMem R S f g.val g.property⟩).val ((TensorProduct.map f.toLinearMap LinearMap.id) x)\n\n\n/-- Question 31, the algebraic-group and group-scheme interrogatives over ℂ.\nAllow every finite dimension and all evolution products. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : KMVQ31LinearAlgebraicGroup ℂ),\n    ∃ (d : ℕ) (μ : (Fin d → ℂ) →ₗ[ℂ] (Fin d → ℂ) →ₗ[ℂ] (Fin d → ℂ)),\n      kmvq31IsEvolutionAlgebra μ ∧ Nonempty (KMVQ31Realizes G μ)\n",
+    "state": "preparing",
+    "target_digest": "cb526c2e2e5fde6631738eac49b56732a2777374febadd8e21f30faa2ac4044e"
+  },
+  "target_id": "proposition"
+}
