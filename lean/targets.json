@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020917-C9A0-KMVQ31ComplexAlgebraicGroupRealization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every linear algebraic group G over ℂ realized by a finite-dimensional evolution ℂ-algebra A such that the full automorphism group scheme of A is isomorphic to G? Equivalently over ℂ, can the full automorphism algebraic group of A be isomorphic to G for every such G? In the functor-of-points formulation, for every commutative unital ℂ-algebra R require an isomorphism of groups G(R) ≅ Aut_R(R ⊗_ℂ A), natural in R with respect to every ℂ-algebra homomorphism.",
+          "title": "Kaygorodov–Martín González–Viruel Question 31: algebraic-group and group-scheme realization over ℂ",
+          "value": "Determine whether every complex linear algebraic group can occur as the full geometric symmetry of an evolution algebra, including algebras with nonzero annihilator."
+        },
+        "zh": {
+          "statement": "是否对复数域 ℂ 上每个线性代数群 G，都存在有限维演化 ℂ-代数 A，使 A 的全自同构群概形与 G 同构？在 ℂ 上等价地问，A 的全自同构代数群能否与任意这样的 G 同构？用点函子表述，对每个含单位元的交换 ℂ-代数 R，要求群同构 G(R) ≅ Aut_R(R ⊗_ℂ A)，且对于每个 ℂ-代数同态关于 R 自然。",
+          "title": "Kaygorodov–Martín González–Viruel 第31问：复数域上代数群与群概形的实现",
+          "value": "判定任意复线性代数群能否成为演化代数的全部几何对称群，涵盖湮灭子非零的演化代数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Costoya",
+          "Antonio Viruel"
+        ],
+        "locator": "§2.2.5, Question 31 (Realisation of algebraic groups), printed p. 24 / PDF p. 24; §1.1 (p. 3) for definitions and the automorphism group scheme. Second and third interrogatives, restricted to ℂ",
+        "path": "README.md",
+        "prior_credit": "The survey explicitly credits C. Costoya and A. Viruel with proposing Question 31. It cites Costoya–Ligouras–Tocino–Viruel [43] and Sriwongsa–Zou [109] for finite groups, Gordeev–Popov [63] for the problem with the evolution condition removed, Proposition 14 (dimension n+1) and Remark 15 for orthogonal groups, and the n-dimensional zero algebra for GL_n. The fixed trureturing dossier and Blueprint record a refutation of the two geometric interrogatives over ℂ, with G = SL₃, using the tangent Lie algebra and semisimple derivation classification. The fixed Library record also attributes related zero-annihilator radical-quotient and simple-ideal consequences to Haobo Ma and Wenlin Zhang, A negative answer to Question 31: special linear obstructions for evolution algebras, released v2 (3 November 2026), Corollary 8. The full note and its exact extent of settlement were not independently checked. Priority beyond the documented sources remains unverified.",
+        "revision": "5129e941f46f776d2e50216f8f0722d74d67888a",
+        "sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162"
+      },
+      "state": "preparing",
+      "target_digest": "cb526c2e2e5fde6631738eac49b56732a2777374febadd8e21f30faa2ac4044e"
+    }
+  }
 }
