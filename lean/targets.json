@@ -24,6 +24,30 @@
           "value": "判定任意复线性代数群能否成为演化代数的全部几何对称群，涵盖湮灭子非零的演化代数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero and degenerate products are admitted. Dual and iterated dual numbers are coefficient objects. The formal refutation concerns the geometric realization of SL₃ over ℂ. Q31(a), other base fields and other SL_n are beyond its scope.",
+        "correspondence": {
+          "conclusion": "The frozen proposition is the affirmative universal existence assertion. The later fixed Lean result refutes that proposition with G = SL₃.",
+          "correspondence": "All mathematical conditions in the frozen English and Chinese readings agree with the registered Lean proposition. Closed subgroup schemes of GL_r are of finite type. Smoothness over ℂ and the representable functor-of-points correspondence justify the equivalence of geometric readings.",
+          "definitions": "Finite-dimensional evolution product, natural basis, polynomial-closed matrix group, full multiplication-preserving automorphisms after scalar extension and natural equivalence of the full group functors.",
+          "hypotheses": "Base ℂ. Every linear algebraic group and all finite-dimensional commutative bilinear evolution products. Coefficient algebras are commutative unital, with every ℂ-algebra map in the naturality condition.",
+          "reviewer": "site-review-6qwicuEu_QnyWeFtwtLp98hMotshCDN6nawwSOaKXzs",
+          "scope": "Q31(b) and Q31(c) over ℂ. Q31(a) only asks for an abstract isomorphism on complex points. Conjecture 5 classifies semisimple derivations and supplies a proof ingredient.",
+          "source_statement": "arXiv:2610.22248v1 §2.2.5, printed and PDF p. 24, Question 31's second and third interrogatives, restricted to ℂ. The paper defines the affine automorphism group scheme in §1.1."
+        },
+        "dependencies": "Mathlib v4.35.0 environment, GeneralLinearGroup, MvPolynomial, tensor products and linear maps. The independent target uses extracted definitions. The separate adapter invokes AlgebraicGroupRealizationRefutation.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Complex linear algebraic groups, finite-dimensional complex evolution algebras, all commutative unital complex coefficient algebras, and all maps of such algebras.",
+        "evidence": {
+          "audit_sha256": "4a3862ff12281dd850f902626e822a9d54bb84dc75b8b4f75d6eacca1474d3e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b413b91742441123550ca02ca6cfc3766474cd3e134764eb95192720afee12f7"
+        },
+        "nonvacuity": "Finite groups, GL_n and orthogonal groups supply source examples. Determinant one supplies an actual closed matrix group as counterexample to the universal claim.",
+        "preparer": "site-publication-5129e941f46f776d2e50216f8f0722d74d67888a",
+        "reviewer": "site-review-6qwicuEu_QnyWeFtwtLp98hMotshCDN6nawwSOaKXzs",
+        "source_sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162",
+        "target_digest": "cb526c2e2e5fde6631738eac49b56732a2777374febadd8e21f30faa2ac4044e"
+      },
       "source": {
         "authors": [
           "C. Costoya",
@@ -35,7 +59,7 @@
         "revision": "5129e941f46f776d2e50216f8f0722d74d67888a",
         "sha256": "a276d625c6978effc7cd3e042f7e5c46755911dc80dad718db630bfb4e3eb162"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb526c2e2e5fde6631738eac49b56732a2777374febadd8e21f30faa2ac4044e"
     }
   }
